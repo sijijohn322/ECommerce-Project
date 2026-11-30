@@ -18,9 +18,9 @@ def generate_user():
 
         "country": "India",
 
-        "state": "Karnataka",
+        "state": "teststate",
         "city": "testcity",
 
-        "zipcode": "600008",
-        "mobile": "9876111210"
+        "zipcode": "109863",
+        "mobile": "1123000221"
     }

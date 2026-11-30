@@ -11,11 +11,14 @@ def verify_signup(page):
 
     login = LoginPage(page)
     login.navigate()
-
-    login.signup(
-        user["name"],
-        user["email"]
-    )
+    login.login(
+                EMAIL,
+                PASSWORD
+            )        
+    
+    assert page.locator(
+            "text=Logged in as"
+        ).is_visible()
 
     expect(
     page.get_by_text("Enter Account Information")
@@ -47,3 +50,20 @@ def test_login_valid_user(page):
 
     # Verify Account Deleted
     home_page.verify_account_deleted()
+
+    from pages.home_page import HomePage
+from pages.login_page import LoginPage
+from utils.config import BASE_URL, EMAIL, PASSWORD
+
+
+def test_login(page):
+    page.goto(
+        BASE_URL,
+        wait_until="domcontentloaded",
+        timeout=60000
+    )
+
+    home = HomePage(page)
+    home.open_signup_login()
+
+    
